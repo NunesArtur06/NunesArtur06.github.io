@@ -1,0 +1,235 @@
+// ==========================================================================
+// Artur Nunes — Portfolio Interactions (Theme, Language PT/EN, GitHub API)
+// ==========================================================================
+
+const translations = {
+    pt: {
+        nav_about: "Sobre",
+        nav_projects: "Projetos",
+        nav_repos: "GitHub",
+        nav_contact: "Contato",
+        hero_eyebrow: "CIÊNCIA DA COMPUTAÇÃO • UNB",
+        hero_greeting: "Olá, eu sou",
+        hero_subtitle: "Graduando em Ciência da Computação na Universidade de Brasília. Focado em engenharia de sistemas, bancos de dados em memória, desenvolvimento backend e modelos de aprendizado de máquina.",
+        hero_cta: "Ver Projetos",
+        hero_contact: "Contato",
+        about_kicker: "PERFIL & STACK",
+        about_title: "Sobre Mim",
+        about_p1: "Sou estudante de Ciência da Computação na Universidade de Brasília (UnB), com interesse prático na construção de software eficiente, arquitetura de sistemas de armazenamento, modelagem de bancos de dados relacionais e inteligência artificial aplicada.",
+        about_p2: "Gosto de entender como as coisas funcionam por baixo dos panos — desde protocolos binários sobre TCP e estruturas LSM-Tree em Go até pipelines de redes neurais em PyTorch e sistemas transacionais com regras de negócio no banco.",
+        edu_label: "FORMAÇÃO & TRAJETÓRIA",
+        edu_course: "Bacharelado em Ciência da Computação",
+        edu_date: "Em andamento",
+        edu_focus_title: "Sistemas, Dados & IA",
+        edu_focus_desc: "Projetos de engenharia de software, grafos e ML",
+        skill_lang_title: "Linguagens",
+        skill_frameworks_title: "Backend & Dados",
+        skill_ai_title: "IA & Ferramentas",
+        projects_kicker: "TRABALHOS SELECIONADOS",
+        projects_title: "Projetos em Destaque",
+        proj_ramdb_cat: "SISTEMAS & BANCO DE DADOS",
+        proj_ramdb_desc: "Sistema de armazenamento de dados em memória primária com servidor TCP próprio e protocolo binário customizado (header com padding, tamanho little-endian e ID de requisição). Suporta múltiplos motores de persistência (LSM-Tree, Pure in-memory e SQLite), CLI interativa, monitor em tempo real (ramdb-top) e gerador de carga para benchmarks.",
+        proj_ru_cat: "FULL-STACK & BANCOS DE DADOS",
+        proj_ru_desc: "Sistema integrado de gestão e acesso ao Restaurante Universitário da UnB. Inclui controle de saldos, cliente standalone de catraca, inteligência de horários de pico e um algoritmo de 'Fast Pass' baseado em roleta de probabilidade ponderada pelo tempo de espera, implementado com Procedures e Triggers no MySQL.",
+        proj_ml_cat: "MACHINE LEARNING & DEEP LEARNING",
+        proj_ml_desc: "Estudo comparativo entre algoritmos clássicos (KNN e Regressão Logística com GridSearchCV) e arquiteturas Multi-Layer Perceptron (MLP) em PyTorch (ReLU, Tanh e Sigmoid com Early Stopping) para classificação binária no Pima Indians Diabetes Dataset.",
+        proj_tag_cat: "ALGORITMOS & TEORIA DOS GRAFOS",
+        proj_tag_desc: "Implementação de algoritmos de modelagem e análise em Teoria e Aplicação de Grafos (TAG) na UnB, explorando emparelhamento, percursos, conectividade e otimização combinatória sobre estruturas de dados eficientes.",
+        proj_isc_cat: "ARQUITETURA & SISTEMAS COMPUTACIONAIS",
+        proj_isc_desc: "Desenvolvimento prático para Introdução aos Sistemas Computacionais (ISC — UnB), abordando organização de computadores, representação de dados em baixo nível, lógica digital e programação próxima ao hardware.",
+        view_repo: "Ver Repositório",
+        repos_kicker: "CÓDIGO ABERTO",
+        repos_title: "Repositórios no GitHub",
+        repos_view_all: "Ver todos →",
+        repos_loading: "Carregando repositórios...",
+        contact_kicker: "CONEXÃO",
+        contact_title: "Vamos Conversar?",
+        contact_desc: "Aberto a oportunidades de estágio, pesquisa, projetos open-source e trocas sobre engenharia de software."
+    },
+    en: {
+        nav_about: "About",
+        nav_projects: "Projects",
+        nav_repos: "GitHub",
+        nav_contact: "Contact",
+        hero_eyebrow: "COMPUTER SCIENCE • UNB",
+        hero_greeting: "Hi, I am",
+        hero_subtitle: "Computer Science undergraduate at the University of Brasília (UnB). Focused on systems engineering, in-memory databases, backend development, and machine learning models.",
+        hero_cta: "View Projects",
+        hero_contact: "Contact",
+        about_kicker: "PROFILE & STACK",
+        about_title: "About Me",
+        about_p1: "I am a Computer Science student at the University of Brasília (UnB), with hands-on interest in building efficient software, storage engine architecture, relational database modeling, and applied artificial intelligence.",
+        about_p2: "I enjoy understanding how systems work under the hood — from custom binary protocols over TCP and LSM-Tree engines in Go to neural network pipelines in PyTorch and transactional database logic.",
+        edu_label: "EDUCATION & BACKGROUND",
+        edu_course: "B.Sc. in Computer Science",
+        edu_date: "In progress",
+        edu_focus_title: "Systems, Data & AI",
+        edu_focus_desc: "Software engineering, graph theory, and ML projects",
+        skill_lang_title: "Languages",
+        skill_frameworks_title: "Backend & Data",
+        skill_ai_title: "AI & Tooling",
+        projects_kicker: "SELECTED WORKS",
+        projects_title: "Featured Projects",
+        proj_ramdb_cat: "SYSTEMS & DATABASES",
+        proj_ramdb_desc: "In-memory key-value storage system featuring a custom TCP server and binary wire protocol (padding header, little-endian payload size, and request ID). Supports multiple storage engines (LSM-Tree, Pure in-memory, and SQLite), interactive CLI, real-time monitor (ramdb-top), and load benchmarking tool.",
+        proj_ru_cat: "FULL-STACK & DATABASES",
+        proj_ru_desc: "Integrated management and access control system for UnB's University Restaurant. Features balance management, standalone turnstile client, peak-hour analytics, and an equitable weighted-probability 'Fast Pass' raffle built with MySQL Procedures and Triggers.",
+        proj_ml_cat: "MACHINE LEARNING & DEEP LEARNING",
+        proj_ml_desc: "Comparative study between classical ML algorithms (KNN and Logistic Regression tuned via GridSearchCV) and Multi-Layer Perceptron (MLP) neural networks in PyTorch (ReLU, Tanh, and Sigmoid with Early Stopping) for binary diabetes classification.",
+        proj_tag_cat: "ALGORITHMS & GRAPH THEORY",
+        proj_tag_desc: "Implementation of graph modeling and analysis algorithms for Graph Theory and Applications (TAG) at UnB, exploring matching, traversals, connectivity, and combinatorial optimization.",
+        proj_isc_cat: "COMPUTER ARCHITECTURE & SYSTEMS",
+        proj_isc_desc: "Practical systems coursework for Introduction to Computer Systems (ISC — UnB), covering computer organization, low-level data representation, digital logic, and hardware-close programming.",
+        view_repo: "View Repository",
+        repos_kicker: "OPEN SOURCE",
+        repos_title: "GitHub Repositories",
+        repos_view_all: "View all →",
+        repos_loading: "Loading repositories...",
+        contact_kicker: "GET IN TOUCH",
+        contact_title: "Let's Talk?",
+        contact_desc: "Open to internships, research opportunities, open-source collaborations, and conversations about software engineering."
+    }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Theme Toggle (Default: Dark)
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = themeToggle.querySelector("i");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+        themeIcon.classList.replace("fa-sun", "fa-moon");
+    }
+
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-mode");
+        const isLight = document.body.classList.contains("light-mode");
+        localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
+        themeIcon.classList.replace(isLight ? "fa-sun" : "fa-moon", isLight ? "fa-moon" : "fa-sun");
+    });
+
+    // 2. Language Toggle (PT / EN)
+    const langToggle = document.getElementById("lang-toggle");
+    let currentLang = localStorage.getItem("portfolio-lang") || "pt";
+
+    function applyLanguage(lang) {
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+        langToggle.textContent = lang === "pt" ? "EN" : "PT";
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+    }
+
+    applyLanguage(currentLang);
+
+    langToggle.addEventListener("click", () => {
+        currentLang = currentLang === "pt" ? "en" : "pt";
+        localStorage.setItem("portfolio-lang", currentLang);
+        applyLanguage(currentLang);
+    });
+
+    // 3. Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // 4. Go Top Button
+    const goTopBtn = document.getElementById("goTop");
+    window.addEventListener("scroll", () => {
+        goTopBtn.style.display = window.scrollY > 280 ? "block" : "none";
+    });
+    goTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 5. Fetch GitHub Repositories (with static fallback)
+    loadGitHubRepos();
+});
+
+async function loadGitHubRepos() {
+    const username = "NunesArtur06";
+    const container = document.getElementById("githubReposContainer");
+    const statusEl = document.getElementById("repoStatus");
+
+    const fallbackRepos = [
+        {
+            name: "ramdb",
+            html_url: "https://github.com/NunesArtur06/ramdb",
+            description: "In-memory storage engine with custom TCP binary protocol, LSM-Tree, CLI, and benchmarking tools.",
+            language: "Go",
+            stargazers_count: 1
+        },
+        {
+            name: "RU-Express",
+            html_url: "https://github.com/NunesArtur06/RU-Express",
+            description: "University Restaurant access management system with FastAPI, MySQL Procedures/Triggers, and weighted Fast Pass.",
+            language: "Python",
+            stargazers_count: 1
+        },
+        {
+            name: "diabetes-prediction-Machine-Learning",
+            html_url: "https://github.com/NunesArtur06/diabetes-prediction-Machine-Learning",
+            description: "Diabetes binary classification comparing KNN, Logistic Regression, and PyTorch MLP architectures.",
+            language: "Jupyter Notebook",
+            stargazers_count: 1
+        },
+        {
+            name: "Projeto-2---TAG",
+            html_url: "https://github.com/NunesArtur06/Projeto-2---TAG",
+            description: "Graph Theory and Applications algorithms and combinatorial modeling project (UnB).",
+            language: "C++",
+            stargazers_count: 1
+        },
+        {
+            name: "Projeto-ISC",
+            html_url: "https://github.com/NunesArtur06/Projeto-ISC",
+            description: "Introduction to Computer Systems coursework — low-level architecture and programming (UnB).",
+            language: "C",
+            stargazers_count: 1
+        }
+    ];
+
+    try {
+        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`);
+        if (!response.ok) throw new Error("GitHub API rate limit");
+        const repos = await response.json();
+        const filtered = repos.filter(r => !r.fork).slice(0, 6);
+        renderRepos(filtered.length ? filtered : fallbackRepos);
+    } catch (err) {
+        renderRepos(fallbackRepos);
+    }
+
+    function renderRepos(list) {
+        if (statusEl) statusEl.remove();
+        container.innerHTML = "";
+        list.forEach(repo => {
+            const card = document.createElement("a");
+            card.href = repo.html_url;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+            card.className = "repo-mini-card";
+            card.innerHTML = `
+                <div class="repo-mini-top">
+                    <span class="repo-mini-title">${repo.name}</span>
+                    <span class="repo-mini-meta">
+                        ${repo.language ? `<span>${repo.language}</span> &bull; ` : ""}
+                        <i class="fa-regular fa-star"></i> ${repo.stargazers_count}
+                    </span>
+                </div>
+                <p class="repo-mini-desc">${repo.description || "Repositório público no GitHub."}</p>
+            `;
+            container.appendChild(card);
+        });
+    }
+}
