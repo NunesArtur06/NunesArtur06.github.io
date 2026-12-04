@@ -192,8 +192,8 @@ header {
    Hero Section
    ========================================================================== */
 .hero-section {
-    min-height: 92vh;
-    padding-top: 8.5rem;
+    min-height: auto;
+    padding-top: 6.25rem;
     padding-bottom: 4rem;
     display: flex;
     align-items: center;
@@ -723,10 +723,9 @@ footer {
     .hero-section {
         flex-direction: column-reverse;
         text-align: center;
-        padding-top: 7.5rem;
+        padding-top: 5.75rem;
         min-height: auto;
     }
-
     .hero-content {
         display: flex;
         flex-direction: column;
