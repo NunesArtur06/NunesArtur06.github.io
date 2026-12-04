@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artur Nunes | Portfólio</title>
+    <meta name="description" content="Portfólio de Artur Nunes de Souza — Estudante de Ciência da Computação na Universidade de Brasília (UnB). Sistemas de baixa latência, bancos de dados, arquitetura de software e machine learning.">
+    
+    <!-- Google Fonts: Space Grotesk & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Glow (Ref: elevenski) -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Header & Navigation (Ref: daniboycam + elevenski) -->
+    <header>
+        <nav class="container nav-container">
+            <a href="#hero" class="brand">
+                <img src="https://github.com/NunesArtur06.png" alt="Artur Nunes" class="nav-avatar">
+                <div class="brand-info">
+                    <span class="brand-name">AN<span class="dot">.</span></span>
+                    <span class="brand-sub">UnB &bull; CS</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#sobre" data-i18n="nav_about">Sobre</a></li>
+                <li><a href="#projetos" data-i18n="nav_projects">Projetos</a></li>
+                <li><a href="#repositorios" data-i18n="nav_repos">GitHub</a></li>
+                <li><a href="#contato" data-i18n="nav_contact">Contato</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="lang-toggle" class="icon-btn lang-btn" aria-label="Alternar Idioma" title="Switch Language">
+                    EN
+                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Alternar Tema" title="Toggle Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section reveal">
+            <div class="hero-content">
+                <span class="eyebrow" data-i18n="hero_eyebrow">CIÊNCIA DA COMPUTAÇÃO &bull; UNB</span>
+                <h1>
+                    <span data-i18n="hero_greeting">Olá, eu sou</span>
+                    <span class="highlight">Artur Nunes</span>
+                </h1>
+                <p class="subtitle" data-i18n="hero_subtitle">
+                    Graduando em Ciência da Computação na Universidade de Brasília. Focado em engenharia de sistemas, bancos de dados em memória, desenvolvimento backend e modelos de aprendizado de máquina.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projetos" class="btn btn-primary" data-i18n="hero_cta">Ver Projetos</a>
+                    <a href="https://github.com/NunesArtur06" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="#contato" class="btn btn-secondary" data-i18n="hero_contact">Contato</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="avatar-ring">
+                    <img src="https://github.com/NunesArtur06.png" alt="Artur Nunes de Souza">
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Stack Section -->
+        <section id="sobre" class="section-block reveal">
+            <div class="section-header">
+                <span class="section-kicker" data-i18n="about_kicker">PERFIL & STACK</span>
+                <h2 data-i18n="about_title">Sobre Mim</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p data-i18n="about_p1">
+                        Sou estudante de Ciência da Computação na Universidade de Brasília (UnB), com interesse prático na construção de software eficiente, arquitetura de sistemas de armazenamento, modelagem de bancos de dados relacionais e inteligência artificial aplicada.
+                    </p>
+                    <p data-i18n="about_p2">
+                        Gosto de entender como as coisas funcionam por baixo dos panos — desde protocolos binários sobre TCP e estruturas LSM-Tree em Go até pipelines de redes neurais em PyTorch e sistemas transacionais com regras de negócio no banco.
+                    </p>
+                </div>
+
+                <!-- Timeline / Formação (Ref: elevenski) -->
+                <div class="timeline-card">
+                    <span class="card-label" data-i18n="edu_label">FORMAÇÃO & TRAJETÓRIA</span>
+                    <div class="timeline-item">
+                        <div class="timeline-left">
+                            <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div>
+                                <h4>Universidade de Brasília (UnB)</h4>
+                                <p data-i18n="edu_course">Bacharelado em Ciência da Computação</p>
+                            </div>
+                        </div>
+                        <span class="timeline-date" data-i18n="edu_date">Em andamento</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-left">
+                            <div class="timeline-icon"><i class="fa-solid fa-code-branch"></i></div>
+                            <div>
+                                <h4 data-i18n="edu_focus_title">Sistemas, Dados & IA</h4>
+                                <p data-i18n="edu_focus_desc">Projetos de engenharia de software, grafos e ML</p>
+                            </div>
+                        </div>
+                        <span class="timeline-date">2024 &ndash; 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3 data-i18n="skill_lang_title">Linguagens</h3>
+                    <p>Go (Golang), Python, C, C++, SQL, JavaScript, HTML/CSS</p>
+                </div>
+                <div class="skill-card">
+                    <h3 data-i18n="skill_frameworks_title">Backend & Dados</h3>
+                    <p>FastAPI, MySQL, SQLite, LSM-Tree, TCP Sockets, REST APIs</p>
+                </div>
+                <div class="skill-card">
+                    <h3 data-i18n="skill_ai_title">IA & Ferramentas</h3>
+                    <p>PyTorch, Scikit-learn, Pandas, NumPy, Git, Linux, Make</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projetos" class="section-block reveal">
+            <div class="section-header">
+                <span class="section-kicker" data-i18n="projects_kicker">TRABALHOS SELECIONADOS</span>
+                <h2 data-i18n="projects_title">Projetos em Destaque</h2>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1: RamDB (Featured Wide Card) -->
+                <article class="project-card featured-wide">
+                    <div class="project-top">
+                        <span class="project-category" data-i18n="proj_ramdb_cat">SISTEMAS & BANCO DE DADOS</span>
+                        <a href="https://github.com/NunesArtur06/ramdb" target="_blank" rel="noopener noreferrer" class="repo-icon-link" aria-label="Repositório RamDB">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <h3>RamDB</h3>
+                    <p data-i18n="proj_ramdb_desc">
+                        Sistema de armazenamento de dados em memória primária com servidor TCP próprio e protocolo binário customizado (header com padding, tamanho little-endian e ID de requisição). Suporta múltiplos motores de persistência (LSM-Tree, Pure in-memory e SQLite), CLI interativa, monitor em tempo real (ramdb-top) e gerador de carga para benchmarks.
+                    </p>
+                    <div class="tags">
+                        <span>Go</span>
+                        <span>TCP Protocol</span>
+                        <span>LSM-Tree</span>
+                        <span>SQLite</span>
+                        <span>Benchmarking</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/NunesArtur06/ramdb" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> <span data-i18n="view_repo">Ver Repositório</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: RU-Express -->
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-category" data-i18n="proj_ru_cat">FULL-STACK & BANCOS DE DADOS</span>
+                        <a href="https://github.com/NunesArtur06/RU-Express" target="_blank" rel="noopener noreferrer" class="repo-icon-link" aria-label="Repositório RU-Express">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <h3>RU-Express</h3>
+                    <p data-i18n="proj_ru_desc">
+                        Sistema integrado de gestão e acesso ao Restaurante Universitário da UnB. Inclui controle de saldos, cliente standalone de catraca, inteligência de horários de pico e um algoritmo de "Fast Pass" baseado em roleta de probabilidade ponderada pelo tempo de espera, implementado com Procedures e Triggers no MySQL.
+                    </p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>FastAPI</span>
+                        <span>MySQL</span>
+                        <span>Procedures & Triggers</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/NunesArtur06/RU-Express" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> <span data-i18n="view_repo">Ver Repositório</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3: Diabetes Prediction -->
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-category" data-i18n="proj_ml_cat">MACHINE LEARNING & DEEP LEARNING</span>
+                        <a href="https://github.com/NunesArtur06/diabetes-prediction-Machine-Learning" target="_blank" rel="noopener noreferrer" class="repo-icon-link" aria-label="Repositório Diabetes Prediction">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <h3>Diabetes Classification (ML & PyTorch)</h3>
+                    <p data-i18n="proj_ml_desc">
+                        Estudo comparativo entre algoritmos clássicos (KNN e Regressão Logística com GridSearchCV) e arquiteturas Multi-Layer Perceptron (MLP) em PyTorch (ReLU, Tanh e Sigmoid com Early Stopping) para classificação binária no Pima Indians Diabetes Dataset.
+                    </p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>PyTorch</span>
+                        <span>Scikit-learn</span>
+                        <span>Pandas</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/NunesArtur06/diabetes-prediction-Machine-Learning" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> <span data-i18n="view_repo">Ver Repositório</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4: Projeto 2 - TAG -->
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-category" data-i18n="proj_tag_cat">ALGORITMOS & TEORIA DOS GRAFOS</span>
+                        <a href="https://github.com/NunesArtur06/Projeto-2---TAG" target="_blank" rel="noopener noreferrer" class="repo-icon-link" aria-label="Repositório Projeto TAG">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <h3>Projeto 2 &mdash; TAG</h3>
+                    <p data-i18n="proj_tag_desc">
+                        Implementação de algoritmos de modelagem e análise em Teoria e Aplicação de Grafos (TAG) na UnB, explorando emparelhamento, percursos, conectividade e otimização combinatória sobre estruturas de dados eficientes.
+                    </p>
+                    <div class="tags">
+                        <span>Grafos</span>
+                        <span>Algoritmos</span>
+                        <span>Estruturas de Dados</span>
+                        <span>UnB</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/NunesArtur06/Projeto-2---TAG" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> <span data-i18n="view_repo">Ver Repositório</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 5: Projeto-ISC -->
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-category" data-i18n="proj_isc_cat">ARQUITETURA & SISTEMAS COMPUTACIONAIS</span>
+                        <a href="https://github.com/NunesArtur06/Projeto-ISC" target="_blank" rel="noopener noreferrer" class="repo-icon-link" aria-label="Repositório Projeto ISC">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <h3>Projeto ISC</h3>
+                    <p data-i18n="proj_isc_desc">
+                        Desenvolvimento prático para Introdução aos Sistemas Computacionais (ISC — UnB), abordando organização de computadores, representação de dados em baixo nível, lógica digital e programação próxima ao hardware.
+                    </p>
+                    <div class="tags">
+                        <span>Sistemas Computacionais</span>
+                        <span>Baixo Nível</span>
+                        <span>C / Assembly</span>
+                        <span>UnB</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/NunesArtur06/Projeto-ISC" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> <span data-i18n="view_repo">Ver Repositório</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Dynamic GitHub Repositories Section (Ref: elevenski) -->
+        <section id="repositorios" class="section-block reveal">
+            <div class="section-header-row">
+                <div>
+                    <span class="section-kicker" data-i18n="repos_kicker">CÓDIGO ABERTO</span>
+                    <h2 data-i18n="repos_title">Repositórios no GitHub</h2>
+                </div>
+                <a href="https://github.com/NunesArtur06?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="repos_view_all">
+                    Ver todos &rarr;
+                </a>
+            </div>
+
+            <div id="githubReposContainer" class="repos-grid">
+                <p id="repoStatus" class="muted-text" data-i18n="repos_loading">Carregando repositórios...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer id="contato">
+        <div class="container footer-inner">
+            <span class="section-kicker" data-i18n="contact_kicker">CONEXÃO</span>
+            <h2 data-i18n="contact_title">Vamos Conversar?</h2>
+            <p data-i18n="contact_desc">Aberto a oportunidades de estágio, pesquisa, projetos open-source e trocas sobre engenharia de software.</p>
+
+            <div class="social-links">
+                <a href="https://github.com/NunesArtur06" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="mailto:arturnunes@aluno.unb.br" class="social-pill">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Artur Nunes de Souza</span>
+                <span>GitHub Pages &bull; Minimalist Portfolio</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Go Top Button (Ref: elevenski) -->
+    <button id="goTop" class="go-top-btn" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
