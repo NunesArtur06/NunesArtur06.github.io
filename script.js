@@ -1,7 +1,7 @@
 // ==========================================================================
 // Artur Nunes — Portfolio Interactions (Theme, Language PT/EN, GitHub API)
 // ==========================================================================
-
+ 
 const translations = {
     pt: {
         nav_about: "Sobre",
@@ -24,11 +24,12 @@ const translations = {
         footer_resume: "Currículo",
         about_kicker: "PERFIL & STACK",
         about_title: "Sobre Mim",
-        about_p1: "Sou estudante de Ciência da Computação na Universidade de Brasília (UnB), com interesse prático na construção de software eficiente, arquitetura de sistemas de armazenamento, modelagem de bancos de dados relacionais e inteligência artificial aplicada.",
-        about_p2: "Gosto de entender como as coisas funcionam por baixo dos panos — desde protocolos binários sobre TCP e estruturas LSM-Tree em Go até pipelines de redes neurais em PyTorch e sistemas transacionais com regras de negócio no banco.",
+        about_p1: "Sou estudante do 7º semestre de Ciência da Computação na Universidade de Brasília (UnB) e estagiário na área de Dados e Desenvolvimento de Soluções do Banco de Brasília (BRB), onde trabalho com automação de processos e análise de dados.",
+        about_p2: "No dia a dia, automatizo rotinas com Python, usando Pandas e NumPy para tratar e processar dados, e construo painéis em Power BI que apoiam o acompanhamento e a tomada de decisão. Meu foco é transformar dados brutos em informação confiável, com processos eficientes e reproduzíveis.",
+        about_p3: "Gosto de entender como as coisas funcionam por baixo dos panos, e essa curiosidade aparece nos projetos pessoais, de um banco de dados em memória escrito em Go a modelos de machine learning em PyTorch. É essa base em sistemas e bancos de dados que levo para o trabalho com dados.",
         edu_label: "FORMAÇÃO & TRAJETÓRIA",
         traj_brb_title: "Banco de Brasília (BRB)",
-        traj_brb_desc: "Estágio em TI",
+        traj_brb_desc: "Estágio em Dados e Desenvolvimento de Soluções",
         traj_brb_date: "2026 – Atual",
         traj_unb_title: "Universidade de Brasília (UnB)",
         traj_unb_desc: "Graduação em Ciência da Computação (CIC)",
@@ -37,9 +38,9 @@ const translations = {
         traj_cmt_desc: "Ensino Médio Completo",
         traj_eng_title: "Curso de Inglês",
         traj_eng_desc: "Formação completa em língua inglesa",
-        skill_lang_title: "Linguagens",
-        skill_frameworks_title: "Backend & Dados",
-        skill_ai_title: "IA & Ferramentas",
+        skill_data_title: "Dados & Análise",
+        skill_auto_title: "Automação & Backend",
+        skill_other_title: "Outras Linguagens & Ferramentas",
         projects_kicker: "TRABALHOS SELECIONADOS",
         projects_title: "Projetos em Destaque",
         proj_ramdb_cat: "SISTEMAS & BANCO DE DADOS",
@@ -59,7 +60,7 @@ const translations = {
         repos_loading: "Carregando repositórios...",
         contact_kicker: "CONEXÃO",
         contact_title: "Vamos Conversar?",
-        contact_desc: "Aberto a oportunidades de estágio, pesquisa, projetos open-source e trocas sobre engenharia de software."
+        contact_desc: "Aberto a oportunidades em dados, análise e automação de processos, além de projetos e trocas sobre Python, Power BI e engenharia de dados."
     },
     en: {
         nav_about: "About",
@@ -82,11 +83,12 @@ const translations = {
         footer_resume: "Resume",
         about_kicker: "PROFILE & STACK",
         about_title: "About Me",
-        about_p1: "I am a Computer Science student at the University of Brasília (UnB), with hands-on interest in building efficient software, storage engine architecture, relational database modeling, and applied artificial intelligence.",
-        about_p2: "I enjoy understanding how systems work under the hood — from custom binary protocols over TCP and LSM-Tree engines in Go to neural network pipelines in PyTorch and transactional database logic.",
+        about_p1: "I am a 7th-semester Computer Science student at the University of Brasília (UnB) and an intern in the Data and Solutions Development team at Banco de Brasília (BRB), where I work on process automation and data analysis.",
+        about_p2: "Day to day, I automate routines with Python, using Pandas and NumPy to clean and process data, and I build Power BI dashboards that support monitoring and decision-making. My focus is turning raw data into reliable information through efficient, reproducible processes.",
+        about_p3: "I enjoy understanding how things work under the hood, and that curiosity shows in my personal projects, from an in-memory database written in Go to machine learning models in PyTorch. That foundation in systems and databases is what I bring to working with data.",
        edu_label: "EDUCATION & BACKGROUND",
         traj_brb_title: "Banco de Brasília (BRB)",
-        traj_brb_desc: "IT Internship",
+        traj_brb_desc: "Data & Solutions Development Internship",
         traj_brb_date: "2026 – Present",
         traj_unb_title: "University of Brasília (UnB)",
         traj_unb_desc: "B.Sc. in Computer Science (CIC)",
@@ -95,9 +97,9 @@ const translations = {
         traj_cmt_desc: "High School Diploma",
         traj_eng_title: "English Language Course",
         traj_eng_desc: "Complete English proficiency program",
-        skill_lang_title: "Languages",
-        skill_frameworks_title: "Backend & Data",
-        skill_ai_title: "AI & Tooling",
+        skill_data_title: "Data & Analytics",
+        skill_auto_title: "Automation & Backend",
+        skill_other_title: "Other Languages & Tools",
         projects_kicker: "SELECTED WORKS",
         projects_title: "Featured Projects",
         proj_ramdb_cat: "SYSTEMS & DATABASES",
@@ -117,32 +119,32 @@ const translations = {
         repos_loading: "Loading repositories...",
         contact_kicker: "GET IN TOUCH",
         contact_title: "Let's Talk?",
-        contact_desc: "Open to internships, research opportunities, open-source collaborations, and conversations about software engineering."
+        contact_desc: "Open to opportunities in data, analytics, and process automation, as well as projects and conversations about Python, Power BI, and data engineering."
     }
 };
-
+ 
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Theme Toggle (Default: Dark)
     const themeToggle = document.getElementById("theme-toggle");
     const themeIcon = themeToggle.querySelector("i");
     const savedTheme = localStorage.getItem("portfolio-theme");
-
+ 
     if (savedTheme === "light") {
         document.body.classList.add("light-mode");
         themeIcon.classList.replace("fa-sun", "fa-moon");
     }
-
+ 
     themeToggle.addEventListener("click", () => {
         document.body.classList.toggle("light-mode");
         const isLight = document.body.classList.contains("light-mode");
         localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
         themeIcon.classList.replace(isLight ? "fa-sun" : "fa-moon", isLight ? "fa-moon" : "fa-sun");
     });
-
+ 
     // 2. Language Toggle (PT / EN)
     const langToggle = document.getElementById("lang-toggle");
     let currentLang = localStorage.getItem("portfolio-lang") || "pt";
-
+ 
     function applyLanguage(lang) {
         document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
         langToggle.textContent = lang === "pt" ? "EN" : "PT";
@@ -153,15 +155,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-
+ 
     applyLanguage(currentLang);
-
+ 
     langToggle.addEventListener("click", () => {
         currentLang = currentLang === "pt" ? "en" : "pt";
         localStorage.setItem("portfolio-lang", currentLang);
         applyLanguage(currentLang);
     });
-
+ 
     // 3. Scroll Reveal Observer
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
@@ -171,9 +173,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }, { threshold: 0.12 });
-
+ 
     document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
-
+ 
     // 4. Go Top Button
     const goTopBtn = document.getElementById("goTop");
     window.addEventListener("scroll", () => {
@@ -182,16 +184,16 @@ document.addEventListener("DOMContentLoaded", () => {
     goTopBtn.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
+ 
     // 5. Fetch GitHub Repositories (with static fallback)
     loadGitHubRepos();
 });
-
+ 
 async function loadGitHubRepos() {
     const username = "NunesArtur06";
     const container = document.getElementById("githubReposContainer");
     const statusEl = document.getElementById("repoStatus");
-
+ 
     const fallbackRepos = [
         {
             name: "ramdb",
@@ -229,7 +231,7 @@ async function loadGitHubRepos() {
             stargazers_count: 1
         }
     ];
-
+ 
     try {
         const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`);
         if (!response.ok) throw new Error("GitHub API rate limit");
@@ -239,7 +241,7 @@ async function loadGitHubRepos() {
     } catch (err) {
         renderRepos(fallbackRepos);
     }
-
+ 
     function renderRepos(list) {
         if (statusEl) statusEl.remove();
         container.innerHTML = "";
@@ -263,3 +265,4 @@ async function loadGitHubRepos() {
         });
     }
 }
+ 
