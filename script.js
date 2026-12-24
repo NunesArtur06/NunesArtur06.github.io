@@ -22,7 +22,7 @@ const translations = {
         nav_projects: "Projetos",
         samesg_kicker: "PROJETO DESENVOLVIDO NO BRB",
         samesg_lead: "Aplicação web que desenvolvi do zero durante o estágio no Banco de Brasília (BRB) para acompanhar a maturidade ESG do banco.",
-        samesg_desc: "O SAMESG organiza a avaliação de 29 critérios ESG (5 ambientais, 11 sociais e 13 de governança). Cada área faz a autoavaliação por níveis de maturidade, e o sistema consolida tudo em um painel com índice, distribuição por nível e progresso, além de gerar os Planos de Ação que compõem o Plano de Sustentabilidade. Foi construído com HTML, CSS e JavaScript no front-end e Python no tratamento dos dados.",
+        samesg_desc: "Cada área do banco avalia seus critérios ESG por níveis de maturidade, e o SAMESG consolida os resultados em um painel que apoia o planejamento das ações de melhoria. Foi construído com HTML, CSS e JavaScript no front-end e Python no tratamento dos dados.",
         samesg_note: "O acesso aos dados exige login. Sem login, é possível ver apenas a interface da aplicação, sem nenhum dado.",
         samesg_cta: "Acessar o SAMESG",
         intern_status: "Estagiando atualmente",
@@ -87,7 +87,7 @@ const translations = {
         nav_projects: "Projects",
         samesg_kicker: "PROJECT BUILT AT BRB",
         samesg_lead: "A web application I built from scratch during my internship at Banco de Brasília (BRB) to track the bank's ESG maturity.",
-        samesg_desc: "SAMESG organizes the assessment of 29 ESG criteria (5 environmental, 11 social and 13 governance). Each area self-assesses by maturity level, and the system consolidates everything into a dashboard with an index, level distribution and progress, and generates the Action Plans that make up the Sustainability Plan. It was built with HTML, CSS and JavaScript on the front end and Python for data processing.",
+        samesg_desc: "Each area of the bank assesses its ESG criteria by maturity level, and SAMESG consolidates the results in a dashboard that supports planning improvement actions. It was built with HTML, CSS and JavaScript on the front end and Python for data processing.",
         samesg_note: "Data access requires a login. Without logging in, you can only see the application interface, with no data at all.",
         samesg_cta: "Open SAMESG",
         intern_status: "Currently interning",
@@ -301,8 +301,8 @@ function initSamesgGallery() {
     if (!media || !SAMESG_IMAGES.length) return;
 
     const labels = {
-        pt: { open: "Abrir imagem em tela cheia", close: "Fechar", prev: "Imagem anterior", next: "Próxima imagem", view: "Ver imagem" },
-        en: { open: "Open image fullscreen", close: "Close", prev: "Previous image", next: "Next image", view: "View image" }
+        pt: { open: "Abrir imagem em tela cheia", close: "Fechar", prev: "Imagem anterior", next: "Próxima imagem", view: "Ver imagem", region: "Galeria de imagens do SAMESG" },
+        en: { open: "Open image fullscreen", close: "Close", prev: "Previous image", next: "Next image", view: "View image", region: "SAMESG image gallery" }
     };
     const t = () => labels[document.documentElement.lang === "en" ? "en" : "pt"];
 
@@ -317,46 +317,118 @@ function initSamesgGallery() {
     Promise.all(loads).then(results => {
         const shots = results.filter(Boolean);
         if (!shots.length) return;
-
-        const preview = media.querySelector(".samesg-preview");
-        preview.classList.add("has-shots");
+        const n = shots.length;
         let current = 0;
 
-        // imagem principal (abre o visualizador)
-        const mainBtn = document.createElement("button");
-        mainBtn.type = "button";
-        mainBtn.className = "samesg-main";
-        mainBtn.innerHTML = '<img alt=""><span class="samesg-zoom"><i class="fa-solid fa-expand"></i></span>';
-        preview.appendChild(mainBtn);
-        const mainImg = mainBtn.querySelector("img");
+        // esconde a ilustração e monta o carrossel
+        const fallback = media.querySelector(".samesg-preview");
+        if (fallback) fallback.hidden = true;
 
-        function showMain(i) {
-            current = i;
-            mainImg.src = shots[i].src;
-            mainImg.alt = shots[i].alt || "";
-            mainBtn.setAttribute("aria-label", t().open);
-            media.querySelectorAll(".samesg-thumb").forEach((el, idx) => {
-                el.classList.toggle("active", idx === i);
-                el.setAttribute("aria-current", idx === i ? "true" : "false");
+        const stage = document.createElement("div");
+        stage.className = "samesg-stage";
+        stage.tabIndex = 0;
+        stage.setAttribute("role", "group");
+        stage.setAttribute("aria-roledescription", "carousel");
+        stage.setAttribute("aria-label", t().region);
+
+        const slides = shots.map((shot, i) => {
+            const el = document.createElement("button");
+            el.type = "button";
+            el.className = "samesg-slide";
+            el.innerHTML = '<img alt="" draggable="false"><span class="samesg-zoom"><i class="fa-solid fa-expand"></i></span>';
+            const img = el.querySelector("img");
+            img.src = shot.src;
+            img.alt = shot.alt || "";
+            el.addEventListener("click", () => {
+                if (dragged) return;
+                if (i === current) openLightbox();
+                else go(i);
             });
+            stage.appendChild(el);
+            return el;
+        });
+
+        let prevBtn, nextBtn, dots = [];
+        let caption;
+        if (n > 1) {
+            prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "samesg-nav prev";
+            prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "samesg-nav next";
+            nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            prevBtn.addEventListener("click", () => go(current - 1));
+            nextBtn.addEventListener("click", () => go(current + 1));
+            stage.append(prevBtn, nextBtn);
+        }
+        media.appendChild(stage);
+
+        if (n > 1) {
+            const dotsWrap = document.createElement("div");
+            dotsWrap.className = "samesg-dots";
+            shots.forEach((_, i) => {
+                const d = document.createElement("button");
+                d.type = "button";
+                d.className = "samesg-dot";
+                d.addEventListener("click", () => go(i));
+                dotsWrap.appendChild(d);
+                dots.push(d);
+            });
+            media.appendChild(dotsWrap);
+        }
+        caption = document.createElement("p");
+        caption.className = "samesg-caption";
+        caption.setAttribute("aria-live", "polite");
+        media.appendChild(caption);
+
+        function layout() {
+            slides.forEach((el, i) => {
+                let d = (((i - current) % n) + n) % n;
+                if (d > n / 2) d -= n;
+                el.style.setProperty("--d", d);
+                const pos = d === 0 ? "center" : d === -1 ? "left" : d === 1 ? "right" : "hidden";
+                el.dataset.pos = pos;
+                el.tabIndex = pos === "center" ? 0 : -1;
+                el.setAttribute("aria-hidden", pos === "hidden" ? "true" : "false");
+                el.setAttribute("aria-label", pos === "center" ? t().open : `${t().view} ${i + 1}`);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle("active", i === current);
+                d.setAttribute("aria-label", `${t().view} ${i + 1}`);
+                d.setAttribute("aria-current", i === current ? "true" : "false");
+            });
+            if (prevBtn) { prevBtn.setAttribute("aria-label", t().prev); nextBtn.setAttribute("aria-label", t().next); }
+            caption.textContent = (shots[current].alt ? shots[current].alt + "  ·  " : "") + `${current + 1}/${n}`;
         }
 
-        // miniaturas (só quando há mais de uma imagem)
-        if (shots.length > 1) {
-            const strip = document.createElement("div");
-            strip.className = "samesg-thumbs";
-            shots.forEach((shot, i) => {
-                const b = document.createElement("button");
-                b.type = "button";
-                b.className = "samesg-thumb";
-                b.setAttribute("aria-label", `${t().view} ${i + 1}`);
-                b.innerHTML = "<img alt=\"\" loading=\"lazy\">";
-                b.firstChild.src = shot.src;
-                b.addEventListener("click", () => showMain(i));
-                strip.appendChild(b);
-            });
-            media.appendChild(strip);
+        function go(i) {
+            current = ((i % n) + n) % n;
+            layout();
+            if (dialog.open) renderLightbox();
         }
+
+        // arrastar / deslizar
+        let startX = null, dragged = false;
+        stage.addEventListener("pointerdown", e => { startX = e.clientX; dragged = false; });
+        stage.addEventListener("pointermove", e => {
+            if (startX !== null && Math.abs(e.clientX - startX) > 8) dragged = true;
+        });
+        const endDrag = e => {
+            if (startX === null) return;
+            const dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 45 && n > 1) go(current + (dx < 0 ? 1 : -1));
+            setTimeout(() => { dragged = false; }, 0);
+        };
+        stage.addEventListener("pointerup", endDrag);
+        stage.addEventListener("pointercancel", endDrag);
+        stage.addEventListener("pointerleave", () => { startX = null; });
+        stage.addEventListener("keydown", e => {
+            if (e.key === "ArrowLeft") { go(current - 1); e.preventDefault(); }
+            if (e.key === "ArrowRight") { go(current + 1); e.preventDefault(); }
+        });
 
         // visualizador em tela cheia
         const dialog = document.createElement("dialog");
@@ -380,40 +452,32 @@ function initSamesgGallery() {
         function renderLightbox() {
             lbImg.src = shots[current].src;
             lbImg.alt = shots[current].alt || "";
-            lbCap.textContent = (shots[current].alt ? shots[current].alt + " — " : "") + `${current + 1}/${shots.length}`;
+            lbCap.textContent = (shots[current].alt ? shots[current].alt + " — " : "") + `${current + 1}/${n}`;
             btnClose.setAttribute("aria-label", t().close);
             btnPrev.setAttribute("aria-label", t().prev);
             btnNext.setAttribute("aria-label", t().next);
-            const single = shots.length < 2;
-            btnPrev.hidden = single;
-            btnNext.hidden = single;
+            btnPrev.hidden = n < 2;
+            btnNext.hidden = n < 2;
         }
 
-        function step(delta) {
-            showMain((current + delta + shots.length) % shots.length);
+        function openLightbox() {
             renderLightbox();
-        }
-
-        mainBtn.addEventListener("click", () => {
-            renderLightbox();
+            document.body.style.overflow = "hidden";
             dialog.showModal();
-        });
-        btnClose.addEventListener("click", () => dialog.close());
-        btnPrev.addEventListener("click", () => step(-1));
-        btnNext.addEventListener("click", () => step(1));
+        }
 
-        // clicar fora da imagem fecha
+        btnClose.addEventListener("click", () => dialog.close());
+        btnPrev.addEventListener("click", () => go(current - 1));
+        btnNext.addEventListener("click", () => go(current + 1));
         dialog.addEventListener("click", e => {
             if (e.target === dialog || e.target.classList.contains("lightbox-figure")) dialog.close();
         });
         dialog.addEventListener("keydown", e => {
-            if (e.key === "ArrowLeft") step(-1);
-            if (e.key === "ArrowRight") step(1);
+            if (e.key === "ArrowLeft") go(current - 1);
+            if (e.key === "ArrowRight") go(current + 1);
         });
         dialog.addEventListener("close", () => { document.body.style.overflow = ""; });
-        dialog.addEventListener("cancel", () => { document.body.style.overflow = ""; });
-        mainBtn.addEventListener("click", () => { document.body.style.overflow = "hidden"; });
 
-        showMain(0);
+        layout();
     });
 }
