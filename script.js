@@ -10,9 +10,10 @@
 // ilustração no lugar.
 // ==========================================================================
 const SAMESG_IMAGES = [
-    // { src: "COLE-O-LINK-AQUI", alt: "Tela inicial do SAMESG" },
-    // { src: "COLE-O-LINK-AQUI", alt: "Painel de indicadores" },
-    // { src: "COLE-O-LINK-AQUI", alt: "Filtros e tabelas" },
+    { src: "imagens/samesg-1-instrucoes.webp", alt: "Instruções de avaliação da maturidade ESG" },
+    { src: "imagens/samesg-2-painel.webp", alt: "Painel de maturidade ESG" },
+    { src: "imagens/samesg-3-autoavaliacao.webp", alt: "Autoavaliação por critério" },
+    { src: "imagens/samesg-4-plano.webp", alt: "Plano de Sustentabilidade" },
 ];
 
 const translations = {
@@ -20,8 +21,8 @@ const translations = {
         nav_about: "Sobre",
         nav_projects: "Projetos",
         samesg_kicker: "PROJETO DESENVOLVIDO NO BRB",
-        samesg_lead: "Aplicação web que desenvolvi do zero durante o estágio no Banco de Brasília (BRB).",
-        samesg_desc: "O SAMESG é uma aplicação de dados construída com HTML, CSS e JavaScript no front-end e Python no tratamento das informações. Os detalhes de arquitetura e funcionamento estão documentados no repositório.",
+        samesg_lead: "Aplicação web que desenvolvi do zero durante o estágio no Banco de Brasília (BRB) para acompanhar a maturidade ESG do banco.",
+        samesg_desc: "O SAMESG organiza a avaliação de 29 critérios ESG (5 ambientais, 11 sociais e 13 de governança). Cada área faz a autoavaliação por níveis de maturidade, e o sistema consolida tudo em um painel com índice, distribuição por nível e progresso, além de gerar os Planos de Ação que compõem o Plano de Sustentabilidade. Foi construído com HTML, CSS e JavaScript no front-end e Python no tratamento dos dados.",
         samesg_note: "O acesso aos dados exige login. Sem login, é possível ver apenas a interface da aplicação, sem nenhum dado.",
         samesg_cta: "Acessar o SAMESG",
         intern_status: "Estagiando atualmente",
@@ -85,8 +86,8 @@ const translations = {
         nav_about: "About",
         nav_projects: "Projects",
         samesg_kicker: "PROJECT BUILT AT BRB",
-        samesg_lead: "A web application I built from scratch during my internship at Banco de Brasília (BRB).",
-        samesg_desc: "SAMESG is a data application built with HTML, CSS and JavaScript on the front end and Python for data processing. Architecture and implementation details are documented in the repository.",
+        samesg_lead: "A web application I built from scratch during my internship at Banco de Brasília (BRB) to track the bank's ESG maturity.",
+        samesg_desc: "SAMESG organizes the assessment of 29 ESG criteria (5 environmental, 11 social and 13 governance). Each area self-assesses by maturity level, and the system consolidates everything into a dashboard with an index, level distribution and progress, and generates the Action Plans that make up the Sustainability Plan. It was built with HTML, CSS and JavaScript on the front end and Python for data processing.",
         samesg_note: "Data access requires a login. Without logging in, you can only see the application interface, with no data at all.",
         samesg_cta: "Open SAMESG",
         intern_status: "Currently interning",
