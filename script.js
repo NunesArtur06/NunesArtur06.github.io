@@ -2,6 +2,19 @@
 // Artur Nunes — Portfolio Interactions (Theme, Language PT/EN, GitHub API)
 // ==========================================================================
  
+// ==========================================================================
+// PRINTS DO SAMESG
+// Para adicionar imagens, cole o link de cada uma em "src" (URL https://... ou
+// um arquivo do repositório, ex.: "img/samesg-1.png"). Uma linha por imagem.
+// "alt" é a descrição curta da imagem. Com a lista vazia, aparece uma
+// ilustração no lugar.
+// ==========================================================================
+const SAMESG_IMAGES = [
+    // { src: "COLE-O-LINK-AQUI", alt: "Tela inicial do SAMESG" },
+    // { src: "COLE-O-LINK-AQUI", alt: "Painel de indicadores" },
+    // { src: "COLE-O-LINK-AQUI", alt: "Filtros e tabelas" },
+];
+
 const translations = {
     pt: {
         nav_about: "Sobre",
@@ -199,6 +212,9 @@ document.addEventListener("DOMContentLoaded", () => {
  
     // 5. Fetch GitHub Repositories (with static fallback)
     loadGitHubRepos();
+
+    // 6. SAMESG gallery + fullscreen viewer
+    initSamesgGallery();
 });
  
 async function loadGitHubRepos() {
@@ -278,3 +294,125 @@ async function loadGitHubRepos() {
     }
 }
  
+
+function initSamesgGallery() {
+    const media = document.getElementById("samesgMedia");
+    if (!media || !SAMESG_IMAGES.length) return;
+
+    const labels = {
+        pt: { open: "Abrir imagem em tela cheia", close: "Fechar", prev: "Imagem anterior", next: "Próxima imagem", view: "Ver imagem" },
+        en: { open: "Open image fullscreen", close: "Close", prev: "Previous image", next: "Next image", view: "View image" }
+    };
+    const t = () => labels[document.documentElement.lang === "en" ? "en" : "pt"];
+
+    // mantém só as imagens que carregam de verdade
+    const loads = SAMESG_IMAGES.map(item => new Promise(resolve => {
+        const probe = new Image();
+        probe.onload = () => resolve(item);
+        probe.onerror = () => resolve(null);
+        probe.src = item.src;
+    }));
+
+    Promise.all(loads).then(results => {
+        const shots = results.filter(Boolean);
+        if (!shots.length) return;
+
+        const preview = media.querySelector(".samesg-preview");
+        preview.classList.add("has-shots");
+        let current = 0;
+
+        // imagem principal (abre o visualizador)
+        const mainBtn = document.createElement("button");
+        mainBtn.type = "button";
+        mainBtn.className = "samesg-main";
+        mainBtn.innerHTML = '<img alt=""><span class="samesg-zoom"><i class="fa-solid fa-expand"></i></span>';
+        preview.appendChild(mainBtn);
+        const mainImg = mainBtn.querySelector("img");
+
+        function showMain(i) {
+            current = i;
+            mainImg.src = shots[i].src;
+            mainImg.alt = shots[i].alt || "";
+            mainBtn.setAttribute("aria-label", t().open);
+            media.querySelectorAll(".samesg-thumb").forEach((el, idx) => {
+                el.classList.toggle("active", idx === i);
+                el.setAttribute("aria-current", idx === i ? "true" : "false");
+            });
+        }
+
+        // miniaturas (só quando há mais de uma imagem)
+        if (shots.length > 1) {
+            const strip = document.createElement("div");
+            strip.className = "samesg-thumbs";
+            shots.forEach((shot, i) => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "samesg-thumb";
+                b.setAttribute("aria-label", `${t().view} ${i + 1}`);
+                b.innerHTML = "<img alt=\"\" loading=\"lazy\">";
+                b.firstChild.src = shot.src;
+                b.addEventListener("click", () => showMain(i));
+                strip.appendChild(b);
+            });
+            media.appendChild(strip);
+        }
+
+        // visualizador em tela cheia
+        const dialog = document.createElement("dialog");
+        dialog.className = "lightbox";
+        dialog.innerHTML = `
+            <button type="button" class="lightbox-btn lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="lightbox-btn lightbox-prev"><i class="fa-solid fa-chevron-left"></i></button>
+            <figure class="lightbox-figure">
+                <img alt="">
+                <figcaption></figcaption>
+            </figure>
+            <button type="button" class="lightbox-btn lightbox-next"><i class="fa-solid fa-chevron-right"></i></button>`;
+        document.body.appendChild(dialog);
+
+        const lbImg = dialog.querySelector("img");
+        const lbCap = dialog.querySelector("figcaption");
+        const btnClose = dialog.querySelector(".lightbox-close");
+        const btnPrev = dialog.querySelector(".lightbox-prev");
+        const btnNext = dialog.querySelector(".lightbox-next");
+
+        function renderLightbox() {
+            lbImg.src = shots[current].src;
+            lbImg.alt = shots[current].alt || "";
+            lbCap.textContent = (shots[current].alt ? shots[current].alt + " — " : "") + `${current + 1}/${shots.length}`;
+            btnClose.setAttribute("aria-label", t().close);
+            btnPrev.setAttribute("aria-label", t().prev);
+            btnNext.setAttribute("aria-label", t().next);
+            const single = shots.length < 2;
+            btnPrev.hidden = single;
+            btnNext.hidden = single;
+        }
+
+        function step(delta) {
+            showMain((current + delta + shots.length) % shots.length);
+            renderLightbox();
+        }
+
+        mainBtn.addEventListener("click", () => {
+            renderLightbox();
+            dialog.showModal();
+        });
+        btnClose.addEventListener("click", () => dialog.close());
+        btnPrev.addEventListener("click", () => step(-1));
+        btnNext.addEventListener("click", () => step(1));
+
+        // clicar fora da imagem fecha
+        dialog.addEventListener("click", e => {
+            if (e.target === dialog || e.target.classList.contains("lightbox-figure")) dialog.close();
+        });
+        dialog.addEventListener("keydown", e => {
+            if (e.key === "ArrowLeft") step(-1);
+            if (e.key === "ArrowRight") step(1);
+        });
+        dialog.addEventListener("close", () => { document.body.style.overflow = ""; });
+        dialog.addEventListener("cancel", () => { document.body.style.overflow = ""; });
+        mainBtn.addEventListener("click", () => { document.body.style.overflow = "hidden"; });
+
+        showMain(0);
+    });
+}
