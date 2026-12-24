@@ -897,3 +897,201 @@ footer {
         text-align: center;
     }
 }
+
+/* Estágio: status "atual" */
+.intern-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.intern-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.28rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--tag-bg);
+    white-space: nowrap;
+}
+
+.intern-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #2fbf71;
+    box-shadow: 0 0 0 3px rgba(47, 191, 113, 0.2);
+}
+
+@media (max-width: 768px) {
+    .intern-meta {
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================================
+   SAMESG
+   ========================================================================== */
+.samesg-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2rem;
+    align-items: center;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 1.75rem;
+    box-shadow: var(--card-shadow);
+}
+
+.samesg-preview {
+    margin: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--tag-bg);
+}
+
+.samesg-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* a ilustração só aparece quando não há imagem válida */
+.samesg-preview:has(.samesg-shot) .samesg-mock {
+    display: none;
+}
+
+.samesg-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+.samesg-bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--border-color);
+}
+
+.samesg-bar em {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.6rem;
+    padding: 0.2rem 0.65rem;
+    font-style: normal;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.samesg-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.25rem;
+    min-height: 210px;
+}
+
+.samesg-skel {
+    border-radius: 8px;
+    background-color: var(--border-color);
+    opacity: 0.55;
+}
+
+.samesg-skel-title {
+    width: 45%;
+    height: 14px;
+}
+
+.samesg-skel-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+}
+
+.samesg-skel-block {
+    height: 56px;
+}
+
+.samesg-skel-line {
+    height: 10px;
+}
+
+.samesg-skel-line.short {
+    width: 60%;
+}
+
+.samesg-lock {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+.samesg-lead {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+}
+
+.samesg-desc {
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.samesg-note {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--tag-bg);
+}
+
+.samesg-note i {
+    margin-top: 0.2rem;
+    color: var(--text-primary);
+}
+
+.samesg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 820px) {
+    .samesg-card {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+    }
+}
